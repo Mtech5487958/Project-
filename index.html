@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Mentor | Clipboard landing page</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style >
+       :root {
+            --primary-color: #26bba4;
+            --secondary-color: #6174ff;
+            --dark-color: #4c545c;
+            --light-color: #9eabb2;
+            --background-light: #f5f6f8;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--dark-color);
+            line-height: 1.6;
+            text-align: center;
+            max-width: 1440px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            padding: 0 2rem;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        header {
+            padding: 6rem 0 4rem;
+            
+            background-size: contain;
+        }
+        
+        .logo {
+            margin-bottom: 3rem;
+        }
+       .hero {
+            padding:0px,5px;
+            margin:5px;
+         background:url('bg-header-mobile.png') no-repeat center/cover;
+         }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            font-weight:600;
+            }
+        
+        .subtitle {
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: var(--light-color);
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+        
+         .btn {
+            padding: 0.7rem 5rem;
+            border-radius: 28px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            margin:20px;
+        }
+        
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            box-shadow: 0 3px 10px rgba(38, 187, 164, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background-color: #20a18e;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            box-shadow: 0 3px 10px rgba(97, 116, 255, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #4d5ef5;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-description {
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            color: var(--light-color);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: left;
+            margin-top: 4rem;
+        }
+        
+        .feature-card {
+            padding: 1.5rem;
+            border-radius: 10px;
+            background: var(--white);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .feature-description {
+            color: var(--light-color);
+            text-align: center;
+        }
+        
+        /* Clipboard Access */
+        .clipboard-access {
+            padding: 6rem 0;
+            background-color: var(--background-light);
+        }
+        
+        /* Partners */
+         .partners {
+            padding: 80px 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+        
+        .partner-logo {
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .partner-logo:hover {
+            opacity: 1;
+        }
+        
+        
+        /* Supercharge Section */
+        .supercharge {
+            padding: 6rem 0;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .tool-card {
+            padding: 2rem 1.5rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 0;
+            background-color: var(--background-light);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #f0f3f5;
+            padding: 3rem 0;
+            color: var(--dark-color);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            width: 60px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .footer-links a {
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .social-icons a {
+            color: var(--dark-color);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+         
+        /* Page Content Styles */
+        .page-content {
+            display: none;
+            padding: 4rem 2rem;
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .page-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .page-content h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .page-content p {
+            margin-bottom: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        .page-content ul, .page-content ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .page-content li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin-bottom: 2rem;
+            padding: 0.5rem 1.5rem;
+            background-color: var(--light-color);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background-color: var(--dark-color);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .features-grid,
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .features-grid,
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+  </style>
+</head>
+<body>
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Header Section -->
+         <header class="hero">
+        <div class="logo">
+           <svg width="125" height="125" xmlns="http://www.w3.org/2000/svg"><g stroke="#26BBA4" stroke-width="10" fill="none" fill-rule="evenodd"><circle cx="62.5" cy="62.5" r="57.5"/><path d="M85.481 85.481c-12.692 12.692-33.27 12.692-45.962 0s-12.692-33.27 0-45.962 33.27-12.692 45.962 0" stroke-linecap="round"/></g></svg><br><br>
+ </div>
+     <h1>A history of everything you copy</h1>
+            <p class="subtitle">Clipboard allows you to track and organize everything you copy. Instantly access your clipboard on all your devices.</p>
+            <div class="cta-buttons">
+                <a href="https://www.apple.com/iphone/"> <button class="btn btn-primary">Download for iOS</button></a>
+            <a href="https://www.apple.com/mac/"> <button class="btn btn-secondary">Download for Mac</button></a>
+        </div>
+    </header>
+
+
+        <!-- Features Section -->
+        <section class="features">
+        <div class="container">
+            <h2 class="section-title">Keep track of your snippets</h2>
+            <p class="section-description">Clipboard instantly stores any item you copy in the cloud, meaning you can access your snippets immediately on all your devices. Our Mac and iOS apps will help you organize everything.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+           <img src="image-computer.png" alt="Devices" style="max-width: 100%; margin-top: 2rem;">         
+                 </div>
+                
+                 
+                  <h3 class="feature-title"><a href="https://www.quicksearchonline.in/" target="_blank">Quick Search</a></h3>
+                    <p class="feature-description">Easily search your snippets by content, category, web address, application, and more.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 class="feature-title"><a href="https://www.icloud.com" target="_blank">iCloud Sync</a></h3>
+                    <p class="feature-description">Instantly saves and syncs snippets across all your devices.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3 class="feature-title"><a href="https://www.icloud.com/history" target="_blank">Complete History</a></h3>
+                    <p class="feature-description">Retrieve any snippets from the first moment you started using the app.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Clipboard Access Section -->
+      <section class="clipboard-access">
+        <div class="container">
+            <h2 class="section-title">Access Clipboard anywhere</h2>
+            <p class="section-description">Whether you're on the go, or at your computer, you can access all your Clipboard snippets in a few simple clicks.</p>
+     <img src="image-devices.png" alt="Devices" style="max-width: 100%; margin-top: 4rem;">
+        </div>
+    </section>
+    
+  
+<!-- Partners Section -->
+        <section class="partners">
+        <a href="https://WWW.google.com/" target="_blank"><img src="logo-google.png " alt="Google" class="partner-logo"></a><br><br>
+        
+       <a href="https://www.ibm.com/us-en" target="_blank"> <img src="logo-ibm.png" alt="IBM" class="partner-logo"></a><br><br>
+       
+ <a href="https://www.microsoft.com/fr-ma/" target="_blank"> <img src="logo-microsoft.png" alt="Microsoft" class="partner-logo"></a><br><br>
+ 
+       <a href="https://www.hp.com/gb-en/home.html" target="_blank"> <img src="logo-hp.png" alt="HP" class="partner-logo"></a><br><br>
+        
+<a href=" https://vector.com/int/en/" target="_blank"> <img src="logo-vector-graphics.png" alt="Vector" class="partner-logo"></a><br><br>
+    
+   </section>
+
+        <!-- Supercharge Section -->
+        <section class="supercharge">
+        <div class="container">
+            <h2 class="section-title">Supercharge your workflow</h2>
+            <p class="section-description">We've got the tools to boost your productivity.</p>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="feature-icon">
+                         <svg class="fas fas-sticky-note" width="44" height="40" xmlns="http://www.w3.org/2000/svg"><g fill="#9EABB2" fill-rule="nonzero"><path d="M11.07 0C8.353 0 6.14 2.192 6.14 4.876l-.179 25.278 2.69.02.179-25.289c0-1.21 1.005-2.196 2.24-2.196h27.027V0H11.071z"/><path d="M38.097 0a5.115 5.115 0 00-5.11 5.11v28.37c0 2.052-1.668 3.72-3.72 3.72a3.725 3.725 0 01-3.72-3.72V30.21c0-.743-.601-1.345-1.344-1.345H1.345C.602 28.864 0 29.466 0 30.21v3.272a6.417 6.417 0 006.41 6.409V37.2a3.724 3.724 0 01-3.72-3.72v-1.927h20.168v1.928a6.417 6.417 0 006.41 6.409 6.417 6.417 0 006.409-6.41V12.46h6.185c.743 0 1.345-.602 1.345-1.345V5.11A5.115 5.115 0 0038.097 0zm2.42 9.77h-4.84V5.11a2.423 2.423 0 012.42-2.42 2.423 2.423 0 012.42 2.42v4.66z"/><path d="M6.14 37.201h22.813v2.689H6.14zM19.99 7.485h-6.947a1.345 1.345 0 100 2.69h6.947a1.345 1.345 0 100-2.69zM28.057 12.863H13.043a1.345 1.345 0 100 2.69h15.014a1.345 1.345 0 100-2.69zM28.057 18.242H13.043a1.345 1.345 0 100 2.69h15.014a1.344 1.344 0 100-2.69zM28.057 23.62H13.043a1.345 1.345 0 100 2.69h15.014a1.345 1.345 0 100-2.69z"/></g></svg>
+                    </div>
+                    <h3 class="feature-title">Create blackist</h3>
+                    <p class="feature-description">Ensure sensitive information never makes its way to your clipboard by excluding certain sources.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="feature-icon">
+                         <svg class="fas fa-eye" width="36" height="32" xmlns="http://www.w3.org/2000/svg"><path d="M17.872 14.736a235.39 235.39 0 012.192 5.744c.746 2.027 1.536 4.24 2.368 6.64h-5.344a44.4 44.4 0 00-.784-2.368c-.288-.81-.57-1.632-.848-2.432h-8.64c-.278.8-.56 1.621-.848 2.432a44.4 44.4 0 00-.784 2.368H0a371.54 371.54 0 012.368-6.644 233.104 233.104 0 012.192-5.748 206.71 206.71 0 012.112-5.112c.693-1.61 1.413-3.136 2.16-4.736H13.6c.725 1.6 1.44 3.125 2.144 4.736.704 1.61 1.413 3.328 2.128 5.12zM7.968 18.32h6.303c-.34-.96-.671-1.878-.991-2.752a94.407 94.407 0 00-.912-2.4c-.288-.725-.539-1.365-.752-1.92-.214-.555-.384-.992-.512-1.313-.107.32-.267.758-.48 1.313a1241.872 1241.872 0 00-1.648 4.32c-.331.874-.667 1.792-1.008 2.752zM35.04 3.2h-3.2v25.6h3.2V32h-9.6v-3.2h3.2V3.2h-3.2V0h9.6v3.2z" fill="#9EABB2" fill-rule="nonzero"/></svg>
+                    </div>
+                    <h3 class="feature-title">Sneak preview</h3>
+                    <p class="feature-description">Quick preview of all snippets on your Clipboard for easy access.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="feature-icon">
+                      <svg class="fas fas-code" width="50" height="32" xmlns="http://www.w3.org/2000/svg"><path d="M49.059 14.072c-2.585-4.227-6.06-7.623-10.424-10.188C34.27 1.318 29.66.035 24.806.035c-4.854 0-9.464 1.283-13.829 3.849C6.612 6.449 3.137 9.845.554 14.072c-.37.646-.554 1.283-.554 1.91 0 .628.185 1.265.554 1.91 2.583 4.227 6.058 7.624 10.423 10.189 4.365 2.565 8.975 3.847 13.83 3.847 4.853 0 9.463-1.277 13.828-3.833 4.365-2.557 7.84-5.957 10.424-10.202.369-.646.553-1.283.553-1.91 0-.628-.184-1.265-.553-1.911zM18.867 6.5c1.652-1.652 3.631-2.478 5.939-2.478.369 0 .683.13.941.388.258.258.388.572.388.941 0 .37-.13.683-.387.941a1.28 1.28 0 01-.942.388c-1.587 0-2.944.563-4.07 1.689-1.126 1.126-1.688 2.482-1.688 4.07 0 .369-.13.683-.388.941a1.28 1.28 0 01-.941.388c-.37 0-.683-.13-.942-.388a1.282 1.282 0 01-.388-.942c0-2.306.827-4.286 2.478-5.938zm17.969 18.522c-3.701 2.242-7.71 3.364-12.03 3.364-4.319 0-8.329-1.121-12.03-3.364-3.7-2.243-6.777-5.256-9.232-9.04 2.805-4.356 6.321-7.614 10.548-9.773a12.099 12.099 0 00-1.689 6.23c0 3.414 1.214 6.334 3.64 8.762 2.428 2.427 5.349 3.64 8.763 3.64 3.415 0 6.335-1.213 8.762-3.64 2.428-2.427 3.641-5.348 3.641-8.763 0-2.233-.563-4.31-1.689-6.229 4.227 2.16 7.743 5.418 10.548 9.773-2.454 3.784-5.532 6.797-9.232 9.04z" fill="#9EABB2" fill-rule="nonzero"/></svg>
+                        </div>
+                             <h3 class="feature-title">Plain text snippets</h3>
+                    <p class="feature-description">Remove unwanted formatting from copied text for a clean look.</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+        <!-- CTA Section -->
+      <section class="cta-section">
+        <div class="container">
+            <h2 class="section-title">Clipboard for iOS and Mac OS</h2>
+            <p class="section-description">Available for free on the App Store. Download for Mac or iOS, sync with iCloud and you're ready to start adding to your clipboard.</p>
+            <div class="cta-buttons">
+                <a href="https://www.apple.com/iphone/"><button class="btn btn-primary">Download for iOS</button></a>
+               <a href="https://www.apple.com/mac/"> <button class="btn btn-secondary">Download for Mac</button></a>
+            </div>
+        </div>
+    </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-logo">
+                        <svg width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+                            <g stroke="#26BBA4" stroke-width="4" fill="none" fill-rule="evenodd">
+                                <circle cx="29" cy="29" r="26"/>
+                                <path d="M42.481 42.481c-7.615 7.615-19.962 7.615-27.577 0s-7.615-19.962 0-27.577 19.962-7.615 27.577 0" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <a href="#" data-page="faqs">FAQs</a>
+                        <a href="#" data-page="contact">Contact Us</a>
+                        <a href="#" data-page="privacy">Privacy Policy</a>
+                        <a href="#" data-page="press">Press Kit</a>
+                        <a href="#" data-page="install">Install Guide</a>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/1AYxhcH681/"><i class="fab fa-facebook-square"></i></a>
+                        <a href="https://x.com/highShow12tech?t=Wb7svHKS4qH_8VC85nEmRw&s=09"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/olas2086?igsh=YWtrZjRyejFpbDJh"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- FAQ Page -->
+    <div id="faqs" class="page-content">
+        <a href="#" class="back-button" onclick="showMainContent()"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h2>Frequently Asked Questions</h2>
+        
+        <h3>What is Clipboard?</h3>
+        <p>Clipboard is a powerful tool that allows you to track and organize everything you copy. It instantly stores any item you copy in the cloud, meaning you can access your snippets immediately on all your devices.</p>
+        
+        <h3>How do I use Clipboard?</h3>
+        <p>Simply install the Clipboard app on your iOS or Mac device. Once installed, anything you copy will be automatically saved to your Clipboard history, which you can access and organize at any time.</p>
+        
+        <h3>Is my data secure with Clipboard?</h3>
+        <p>Yes, we take data security very seriously. All your clipboard data is encrypted both in transit and at rest. We never store sensitive information like passwords without explicit permission.</p>
+        
+        <h3>Can I access Clipboard on multiple devices?</h3>
+        <p>Absolutely! Clipboard syncs across all your devices using iCloud, so you can access your snippets from your iPhone, iPad, or Mac seamlessly.</p>
+        
+        <h3>Is there a free version of Clipboard?</h3>
+        <p>Yes, Clipboard offers a free version with basic functionality. We also offer a premium version with advanced features like unlimited history, advanced search, and more.</p>
+        
+        <h3>How do I delete my Clipboard history?</h3>
+        <p>You can delete individual items by swiping left on them, or clear your entire history from the Settings menu within the app.</p>
+    </div>
+
+    <!-- Privacy Policy Page -->
+    <div id="privacy" class="page-content">
+        <a href="#" class="back-button" onclick="showMainContent()"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h2>Privacy Policy</h2>
+        <p>Last Updated: January 15, 2023</p>
+        
+        <h3>Introduction</h3>
+        <p>At Clipboard, we respect your privacy and are committed to protecting your personal data. This privacy policy will inform you about how we look after your personal data when you use our application and tell you about your privacy rights and how the law protects you.</p>
+        
+        <h3>What Data We Collect</h3>
+        <p>We may collect, use, store, and transfer different kinds of personal data about you which we have grouped together as follows:</p>
+        <ul>
+            <li><strong>Identity Data</strong> includes first name, last name, username or similar identifier.</li>
+            <li><strong>Contact Data</strong> includes email address.</li>
+            <li><strong>Technical Data</strong> includes internet protocol (IP) address, your login data, browser type and version, time zone setting and location, browser plug-in types and versions, operating system and platform, and other technology on the devices you use to access this app.</li>
+            <li><strong>Usage Data</strong> includes information about how you use our application.</li>
+            <li><strong>Clipboard Content</strong> includes the text and images you copy while using our application.</li>
+        </ul>
+        
+        <h3>How We Use Your Data</h3>
+        <p>We will only use your personal data when the law allows us to. Most commonly, we will use your personal data in the following circumstances:</p>
+        <ul>
+            <li>To provide and maintain our service</li>
+            <li>To notify you about changes to our service</li>
+            <li>To provide customer support</li>
+            <li>To gather analysis or valuable information so that we can improve our service</li>
+            <li>To monitor the usage of our service</li>
+            <li>To detect, prevent and address technical issues</li>
+        </ul>
+        
+        <h3>Data Security</h3>
+        <p>We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used, or accessed in an unauthorized way, altered, or disclosed. In addition, we limit access to your personal data to those employees, agents, contractors, and other third parties who have a business need to know.</p>
+        
+        <h3>Your Legal Rights</h3>
+        <p>Under certain circumstances, you have rights under data protection laws in relation to your personal data, including the right to request access, correction, erasure, restriction, transfer, to object to processing, to portability of data, and (where the lawful ground of processing is consent) to withdraw consent.</p>
+    </div>
+
+    <!-- Press Kit Page -->
+    <div id="press" class="page-content">
+        <a href="#" class="back-button" onclick="showMainContent()"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h2>Press Kit</h2>
+        
+        <h3>Brand Assets</h3>
+        <p>Download our logo and brand assets for use in articles and publications about Clipboard.</p>
+        
+        <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin: 2rem 0;">
+            <div style="text-align: center;">
+                <svg width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#26BBA4" stroke-width="10" fill="none" fill-rule="evenodd">
+                        <circle cx="60" cy="60" r="55"/>
+                        <path d="M82.481 82.481c-12.692 12.692-33.27 12.692-45.962 0s-12.692-33.27 0-45.962 33.27-12.692 45.962 0" stroke-linecap="round"/>
+                    </g>
+                </svg>
+                <p style="margin-top: 1rem;">Primary Logo (SVG)</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <svg width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#6174ff" stroke-width="10" fill="none" fill-rule="evenodd">
+                        <circle cx="60" cy="60" r="55"/>
+                        <path d="M82.481 82.481c-12.692 12.692-33.27 12.692-45.962 0s-12.692-33.27 0-45.962 33.27-12.692 45.962 0" stroke-linecap="round"/>
+                    </g>
+                </svg>
+                <p style="margin-top: 1rem;">Alternative Logo (SVG)</p>
+            </div>
+        </div>
+        
+        <h3>Brand Guidelines</h3>
+        <p>Please follow these guidelines when using our brand assets:</p>
+        <ul>
+            <li>Do not alter, rotate, modify, or change the proportion of the logo</li>
+            <li>Maintain sufficient clear space around the logo</li>
+            <li>Use the provided color versions only</li>
+            <li>Do not add effects like shadows, glows, or bevels to the logo</li>
+        </ul>
+        
+        <h3>Press Releases</h3>
+        <p><strong>Clipboard Launches Cross-Platform Clipboard Manager</strong> - January 15, 2023</p>
+        <p>Clipboard, the innovative clipboard management solution, today announced the launch of its cross-platform application that allows users to access their clipboard history across all their devices.</p>
+        
+        <p><strong>Clipboard Reaches 1 Million Users</strong> - March 22, 2023</p>
+        <p>Clipboard has surpassed 1 million active users, cementing its position as the leading clipboard management solution for professionals and casual users alike.</p>
+        
+        <h3>Media Contact</h3>
+        <p>For media inquiries, please contact our press team at <strong>abdulkabeermalik36@gmail.com</strong>.</p>
+    </div>
+
+    <!-- Install Guide Page -->
+    <div id="install" class="page-content">
+        <a href="#" class="back-button" onclick="showMainContent()"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h2>Installation Guide</h2>
+        
+        <h3>System Requirements</h3>
+        <p>Before installing Clipboard, make sure your device meets the following requirements:</p>
+        <ul>
+            <li><strong>For iOS:</strong> iOS 14.0 or later, compatible with iPhone, iPad, and iPod touch</li>
+            <li><strong>For Mac:</strong> macOS Big Sur 11.0 or later</li>
+            <li><strong>Storage:</strong> At least 100MB of free space</li>
+            <li><strong>Internet:</strong> Required for initial setup and synchronization</li>
+        </ul>
+        
+        <h3>Installing on iOS</h3>
+        <p>To install Clipboard on your iOS device:</p>
+        <ol>
+            <li>Open the App Store on your device</li>
+            <li>Tap the Search tab at the bottom of the screen</li>
+            <li>Type "Clipboard" in the search field and tap Search</li>
+            <li>Tap the Cloud icon or Get button next to the Clipboard app</li>
+            <li>Authenticate with Face ID, Touch ID, or your Apple ID password if prompted</li>
+            <li>Wait for the app to download and install</li>
+            <li>Once installed, tap Open to launch the app</li>
+            <li>Follow the on-screen instructions to set up and grant necessary permissions</li>
+        </ol>
+        
+        <h3>Installing on Mac</h3>
+        <p>To install Clipboard on your Mac:</p>
+        <ol>
+            <li>Open the App Store on your Mac</li>
+            <li>Type "Clipboard" in the search field in the top-right corner</li>
+            <li>Click the Get button next to the Clipboard app</li>
+            <li>Authenticate with your Apple ID if prompted</li>
+            <li>Wait for the app to download and install</li>
+            <li>Once installed, click Open to launch the app</li>
+            <li>Follow the on-screen instructions to complete setup</li>
+        </ol>
+        
+        <h3>Initial Setup</h3>
+        <p>After installing Clipboard, you'll need to complete the initial setup:</p>
+        <ol>
+            <li>Grant Clipboard permission to access your clipboard when prompted</li>
+            <li>Sign in with your Apple ID to enable cross-device synchronization</li>
+            <li>Choose your preferred settings for automatic saving and organization</li>
+            <li>Optional: Enable keyboard shortcuts for quick access</li>
+        </ol>
+        
+        <h3>Troubleshooting</h3>
+        <p>If you encounter issues during installation:</p>
+        <ul>
+            <li>Ensure your device meets the system requirements</li>
+            <li>Check that you have a stable internet connection</li>
+            <li>Restart your device and try again</li>
+            <li>Make sure you have enough storage space available</li>
+            <li>Update your device to the latest OS version</li>
+        </ul>
+        
+        <p>For additional support, visit our <a href="#" data-page="faqs" onclick="showPage('faqs')">FAQs</a> or <a href="#" data-page="contact" onclick="showPage('contact')">Contact Us</a>.</p>
+    </div>
+
+    <!-- Contact Us Page -->
+    <div id="contact" class="page-content">
+        <a href="#" class="back-button" onclick="showMainContent()"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h2>Contact Us</h2>
+        
+        <h3>Get in Touch</h3>
+        <p>We'd love to hear from you! Whether you have a question, feedback, or need support, our team is here to help.</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+            <div style="padding: 1.5rem; background: var(--background-light); border-radius: 10px;">
+                <div style="font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1rem;">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email Support</h3>
+                <p>For general inquiries and support:</p>
+                <p><strong>abdulkabeermalik36@gmail.com</strong></p>
+                <p>We typically respond within 24 hours.</p>
+            </div>
+            
+            <div style="padding: 1.5rem; background: var(--background-light); border-radius: 10px;">
+                <div style="font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1rem;">
+                    <i class="fas fa-comment-alt"></i>
+                </div>
+                <h3>Live Chat</h3>
+                <p>Get immediate help from our support team:</p>
+                <p><strong>Available 9AM - 6PM PST, Monday to Friday</strong></p>
+                <p>Look for the chat icon in the bottom-right corner of our website.</p>
+            </div>
+            
+            <div style="padding: 1.5rem; background: var(--background-light); border-radius: 10px;">
+                <div style="font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1rem;">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Phone Support</h3>
+                <p>Speak directly with our support team:</p>
+                <p><strong>+234811 7200 346</strong></p>
+                <p>Available 8AM - 5PM PST, Monday to Friday</p>
+            </div>
+        </div>
+        
+        <h3>Frequently Asked Questions</h3>
+        <p>Before contacting us, you might find answers to your questions in our <a href="#" data-page="faqs" onclick="showPage('faqs')">FAQs section</a>.</p>
+        
+        <h3>Office Address</h3>
+        <p><strong>Clipboard Inc.</strong><br>
+        123 Innovation Drive<br>
+        Highshow tech<br>
+        Oyo States</p>
+    </div>
+    
+    
+    <script>
+        // Function to show a specific page and hide others
+        function showPage(pageId) {
+            // Hide all page content
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Hide main content
+            document.getElementById('main-content').style.display = 'none';
+            
+            // Show the requested page
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Function to show main content and hide all pages
+        function showMainContent() {
+            // Hide all page content
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Show main content
+            document.getElementById('main-content').style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Add event listeners to footer links
+        document.addEventListener('DOMContentLoaded', function() {
+            const footerLinks = document.querySelectorAll('.footer-links a');
+            
+            footerLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Simple JavaScript for button functionality
+            const buttons = document.querySelectorAll('.btn');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const buttonType = this.classList.contains('btn-primary') ? 'iOS' : 'Mac';
+                    alert(`Downloading for ${buttonType}`);
+                });
+            });
+            
+            // Simulate clipboard functionality
+            let clipboardItems = [];
+            
+            // Listen for copy events on the document
+            document.addEventListener('copy', function(e) {
+                const selectedText = window.getSelection().toString();
+                if (selectedText) {
+                    clipboardItems.push({
+                        text: selectedText,
+                        timestamp: new Date().toISOString()
+                    });
+                    console.log('Item copied to clipboard:', selectedText);
+                    // In a real app, this would be saved to storage
+                }
+            });
+            
+            // Simulate clipboard history (would be a feature in the real app)
+            console.log('Clipboard history functionality is ready');
+        });
+    </script>
+</body>
+</html>
